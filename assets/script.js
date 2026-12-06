@@ -20,7 +20,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 
 // Dedicated visual for the self-leveling screed article only.
 (()=>{
-  const articlePaths=new Set(['/tr/bilgi-merkezi/kendinden-yayilan-sap-maliyet-optimizasyonu/','/en/knowledge-center/self-leveling-screed-cost-optimization/','/ar/knowledge-center/self-leveling-screed-cost-optimization/']);
+  const articlePaths=new Set(['/tr/bilgi-merkezi/kendinden-yayilan-sap-maliyet-optimizasyonu/','/en/knowledge-center/self-leveling-screed-cost-optimization/','/ar/knowledge-center/self-leveling-screed-cost-optimization/','/ru/knowledge-center/self-leveling-screed-cost-optimization/']);
   const path=location.pathname.replace(/\/+$/,'/');
   if(!articlePaths.has(path))return;
   const hero=$('.article-hero-img');if(hero) hero.src='/assets/self-leveling-screed-cost-optimization.jpg';
@@ -30,7 +30,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 (()=>{
   const newImage='/assets/drymix-formulation-development.png';
   const path=location.pathname.replace(/\/+$/,'/');
-  const articlePaths=new Set(['/tr/bilgi-merkezi/drymix-formulasyon-laboratuvardan-endustriyel-uretime/','/en/knowledge-center/drymix-formulation-lab-to-industrial-production/','/ar/knowledge-center/drymix-formulation-lab-to-industrial-production/']);
+  const articlePaths=new Set(['/tr/bilgi-merkezi/drymix-formulasyon-laboratuvardan-endustriyel-uretime/','/en/knowledge-center/drymix-formulation-lab-to-industrial-production/','/ar/knowledge-center/drymix-formulation-lab-to-industrial-production/','/ru/knowledge-center/drymix-formulation-lab-to-industrial-production/']);
   if(articlePaths.has(path)){const hero=$('.article-hero-img');if(hero) hero.src=newImage;}
   $$('img[src="/assets/expertise/drymix-technology.webp"]').forEach(img=>{img.src=newImage;});
 })();
@@ -39,9 +39,9 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 (()=>{
   const image='/assets/raw-material-variability-drymix.png?v=20260915-2';
   const path=location.pathname.replace(/\/+$/,'/');
-  const articlePaths=new Set(['/tr/bilgi-merkezi/hammadde-degisimi-drymix-recete-performansi/','/en/knowledge-center/raw-material-variability-drymix-formulation-troubleshooting/','/ar/knowledge-center/raw-material-variability-drymix-formulation/']);
+  const articlePaths=new Set(['/tr/bilgi-merkezi/hammadde-degisimi-drymix-recete-performansi/','/en/knowledge-center/raw-material-variability-drymix-formulation-troubleshooting/','/ar/knowledge-center/raw-material-variability-drymix-formulation/','/ru/knowledge-center/raw-material-variability-drymix-formulation-troubleshooting/']);
   if(articlePaths.has(path)){const hero=$('.article-hero-img');if(hero) hero.src=image;}
-  const cardHrefs=new Set(['/tr/bilgi-merkezi/hammadde-degisimi-drymix-recete-performansi/','/en/knowledge-center/raw-material-variability-drymix-formulation-troubleshooting/','/ar/knowledge-center/raw-material-variability-drymix-formulation/']);
+  const cardHrefs=new Set(['/tr/bilgi-merkezi/hammadde-degisimi-drymix-recete-performansi/','/en/knowledge-center/raw-material-variability-drymix-formulation-troubleshooting/','/ar/knowledge-center/raw-material-variability-drymix-formulation/','/ru/knowledge-center/raw-material-variability-drymix-formulation-troubleshooting/']);
   $$('.article-card-featured').forEach(card=>{try{const href=new URL(card.href,location.origin).pathname.replace(/\/+$/,'/');if(cardHrefs.has(href)){const img=$('img',card);if(img)img.src=image;}}catch(_){}});
 })();
 
@@ -74,5 +74,51 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const sliders=$$('#optimizer input[type=range]');function optimize(){const p=+$('#perf').value,c=+$('#cost').value,w=+$('#work').value;sliders.forEach(s=>s.nextElementSibling.value=s.value);const score=Math.round(p*.46+w*.34+(100-c)*.2);$('#scoreValue').textContent=score;$('.score-ring').style.setProperty('--score',score);$('#qualityBar').style.width=`${Math.max(20,(p+w)/2)}%`;$('#savingBar').style.width=`${Math.max(10,100-c)}%`}sliders.forEach(s=>s.addEventListener('input',optimize));if(sliders.length)optimize();
 const regions=window.RECETELAB?.regions||{};const mapPoints=$$('.region-point');const selectRegion=b=>{const k=b.dataset.region,v=regions[k];if(!v)return;mapPoints.forEach(x=>{const active=x===b;x.classList.toggle('active',active);x.setAttribute('aria-pressed',active?'true':'false')});$('#regionCode').textContent=k;$('#regionName').textContent=v[0];$('#regionText').textContent=v[1];const list=$('#regionFeatures');if(list){list.innerHTML='';(v[2]||[]).forEach(item=>{const li=document.createElement('li');li.textContent=item;list.appendChild(li)})}};mapPoints.forEach(b=>{b.setAttribute('aria-pressed',b.classList.contains('active')?'true':'false');b.addEventListener('click',()=>selectRegion(b));b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectRegion(b)}})});
 const assessments={tr:{adh:'İlk odak: polimer türü ve dozajı, su/katı oranı, agrega gradasyonu ve kür koşulları birlikte kontrol edilmeli.',open:'İlk odak: su tutma paketi, selüloz eter seçimi, priz kontrolü ve sıcaklık altında kabuklaşma testi.',crack:'İlk odak: bağlayıcı/agrega oranı, rötre, elastikiyet, su ihtiyacı ve film oluşumu birlikte incelenmeli.',cost:'İlk odak: pahalı katkıların gerçek katkısı, yerel ikame hammaddeler ve dozaj optimizasyonu karşılaştırılmalı.',other:'İlk adım: hedef standardı, mevcut reçeteyi, üretim koşullarını ve saha şikâyetini birlikte ele almak.'},en:{adh:'Initial focus: review polymer type and dosage, water/solid ratio, aggregate grading and curing conditions together.',open:'Initial focus: water-retention package, cellulose ether selection, setting control and skinning under heat.',crack:'Initial focus: binder/aggregate ratio, shrinkage, flexibility, water demand and film formation.',cost:'Initial focus: verify the real contribution of high-cost additives, local substitutes and dosage optimization.',other:'First step: review the target standard, current formula, production conditions and field complaint together.'},ar:{adh:'المحور الأول: مراجعة نوع البوليمر وجرعته ونسبة الماء إلى المواد الصلبة وتدرج الركام وظروف المعالجة معاً.',open:'المحور الأول: نظام الاحتفاظ بالماء ونوع إيثر السليلوز وضبط الشك واختبار تكوّن القشرة في الحرارة.',crack:'المحور الأول: نسبة الرابط إلى الركام والانكماش والمرونة والطلب على الماء وتكوّن الغشاء.',cost:'المحور الأول: قياس الأثر الحقيقي للإضافات مرتفعة التكلفة ومقارنة البدائل المحلية وتحسين الجرعات.',other:'الخطوة الأولى: دراسة المواصفة المستهدفة والتركيبة الحالية وظروف الإنتاج وشكوى الموقع معاً.'}};
-$('#assessmentForm')?.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.currentTarget),problem=f.get('problem'),lang=window.RECETELAB?.lang||document.documentElement.lang;let key=/aderans|adhesion|التماسك/.test(problem)?'adh':/açık|open|التشغيل/.test(problem)?'open':/çat|crack|التشقق/.test(problem)?'crack':/maliyet|cost|التكلفة/.test(problem)?'cost':'other';const text=assessments[lang]?.[key]||assessments.en[key],headline=`${f.get('product')} — ${f.get('goal')}`;$('#assessmentHeadline').textContent=headline;$('#assessmentText').textContent=text;$('#assessmentResult').hidden=false;$('#assessmentShare').href=`https://wa.me/905537718776?text=${encodeURIComponent(headline+'\n'+problem+'\n'+text)}`;$('#assessmentResult').scrollIntoView({behavior:'smooth',block:'nearest'})});
-$('#contactForm')?.addEventListener('submit',function(e){e.preventDefault();if(!this.reportValidity())return;const d=new FormData(this),lang=window.RECETELAB?.lang||document.documentElement.lang,rows=[`ReceteLab consultation request (${lang})`,`Name: ${d.get('name')||'-'}`,`Company: ${d.get('company')||'-'}`,`Phone: ${d.get('phone')||'-'}`,`Email: ${d.get('email')||'-'}`,`Service: ${d.get('service')||'-'}`,`Project: ${d.get('message')||'-'}`];const waUrl=`https://wa.me/905537718776?text=${encodeURIComponent(rows.join('\n'))}`;trackWhatsApp('contact_form',waUrl,'contact_form_submit');window.location.href=waUrl;});
+assessments.ru = {
+  adh: 'Сначала проверьте тип и дозировку полимера, отношение воды к сухой смеси, гранулометрию заполнителя и условия твердения.',
+  open: 'Начните с проверки водоудержания, эфира целлюлозы и сроков схватывания. Проверьте образование поверхностной плёнки при повышенной температуре.',
+  crack: 'Проверьте соотношение вяжущего и заполнителя, усадку, деформативность, водопотребность и плёнкообразование.',
+  cost: 'Оцените вклад дорогих добавок в свойства смеси, проверьте местные аналоги и сравните рабочие дозировки.',
+  other: 'Сопоставьте требования стандарта, действующую рецептуру, производственные условия и описание проблемы на объекте.'
+};
+
+const assessmentPatterns = {
+  adh: /aderans|adhesion|التماسك/,
+  open: /açık|open|التشغيل/,
+  crack: /çat|crack|التشقق/,
+  cost: /maliyet|cost|التكلفة/
+};
+$('#assessmentForm')?.addEventListener('submit', e => {
+  e.preventDefault();
+  const form = e.currentTarget;
+  const fields = new FormData(form);
+  const problem = fields.get('problem');
+  const lang = window.RECETELAB?.lang || document.documentElement.lang;
+  const problemCode = form.elements.namedItem('problem').selectedOptions[0]?.dataset.assessment;
+  const key = problemCode || Object.keys(assessmentPatterns).find(code => assessmentPatterns[code].test(problem)) || 'other';
+  const text = assessments[lang]?.[key] || assessments.en[key];
+  const headline = `${fields.get('product')} — ${fields.get('goal')}`;
+  $('#assessmentHeadline').textContent = headline;
+  $('#assessmentText').textContent = text;
+  $('#assessmentResult').hidden = false;
+  $('#assessmentShare').href = `https://wa.me/905537718776?text=${encodeURIComponent([headline, problem, text].join('\n'))}`;
+  $('#assessmentResult').scrollIntoView({behavior: 'smooth', block: 'nearest'});
+});
+
+const contactFields = ['name', 'company', 'phone', 'email', 'service', 'message'];
+const contactLabels = {
+  en: ['Name', 'Company', 'Phone', 'Email', 'Service', 'Project'],
+  ru: ['Имя', 'Компания', 'Телефон', 'Электронная почта', 'Услуга или продукт', 'Описание проекта']
+};
+$('#contactForm')?.addEventListener('submit', function (e) {
+  e.preventDefault();
+  if (!this.reportValidity()) return;
+  const fields = new FormData(this);
+  const lang = window.RECETELAB?.lang || document.documentElement.lang;
+  const labels = contactLabels[lang] || contactLabels.en;
+  const title = lang === 'ru' ? 'Запрос на консультацию ReceteLab (ru)' : `ReceteLab consultation request (${lang})`;
+  const rows = [title, ...contactFields.map((name, index) => `${labels[index]}: ${fields.get(name) || '-'}`)];
+  const waUrl = `https://wa.me/905537718776?text=${encodeURIComponent(rows.join('\n'))}`;
+  trackWhatsApp('contact_form', waUrl, 'contact_form_submit');
+  window.location.href = waUrl;
+});
