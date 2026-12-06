@@ -48,3 +48,30 @@ $('#contactForm')?.addEventListener('submit', function (event) {
   const message = ['Запрос на консультацию ReceteLab (ru)', ...rows].join('\n');
   location.href = `https://wa.me/905537718776?text=${encodeURIComponent(message)}`;
 });
+
+// Use the site's existing visit and unique-visitor totals across languages.
+(async () => {
+  const visitKey = 'recetelab_visit_counted';
+  const visitorKey = 'recetelab_visitor_id';
+
+  try {
+    if (sessionStorage.getItem(visitKey)) return;
+
+    let visitorId = localStorage.getItem(visitorKey);
+    if (!visitorId) {
+      visitorId = crypto.randomUUID?.() || `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+      localStorage.setItem(visitorKey, visitorId);
+    }
+
+    const response = await fetch('/api/visit', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({visitorId, path: location.pathname, event: 'visit', webdriver: navigator.webdriver === true}),
+      referrerPolicy: 'no-referrer',
+      keepalive: true
+    });
+    if (response.ok) sessionStorage.setItem(visitKey, '1');
+  } catch {
+    // Counting is optional when storage or the network is unavailable.
+  }
+})();
